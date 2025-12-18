@@ -1,0 +1,372 @@
+/* =========================================
+   Design tokens
+========================================= */
+:root {
+    /* Backgrounds */
+    --color-bg-primary: #F7F4EF;
+    --color-bg-secondary: #EFEAE2;
+    --color-bg-dark: #1E1E1E;
+
+    /* Text */
+    --color-text-primary: #232323;
+    --color-text-secondary: #5C5C5C;
+    --color-text-inverse: #F7F4EF;
+
+    /* Brand accents */
+    --color-accent-ember: #b2512a;
+    --color-accent-ember-soft: #D97A52;
+
+    /* UI */
+    --color-border-subtle: #DDD6CC;
+    --color-shadow-soft: rgba(0, 0, 0, 0.08);
+    --border-radius: 0.3rem;
+
+    /* Type scale */
+    --font-size-s: 0.8rem;
+    --font-size-m: 1rem;
+    --font-size-lg: 1.5rem;
+    --font-size-xl: 2.5rem;
+
+    /* Spacing */
+    --space-1: 0.5rem;
+    --space-2: 1rem;
+    --space-3: 1.5rem;
+    --space-35: 1.75rem;
+    --space-4: 2rem;
+
+    /* Fonts */
+    --font-body: "Libre Baskerville", serif;
+    --font-display: "Playfair Display", serif;
+}
+
+/* =========================================
+   Reset / base
+========================================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ul[class],
+ol[class],
+li,
+figure,
+figcaption,
+blockquote,
+dl,
+dd {
+    margin: 0;
+}
+
+ul[class],
+ol[class] {
+    padding: 0;
+    list-style: none;
+}
+
+body {
+    min-height: 100vh;
+    scroll-behavior: smooth;
+    text-rendering: optimizeSpeed;
+    line-height: 1.5;
+
+    font-family: var(--font-body);
+    font-size: var(--font-size-s);
+    font-weight: 400;
+    margin: auto;
+
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+
+
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-display);
+    font-weight: 00;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:not([class]) {
+    text-decoration-skip-ink: auto;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+input,
+button,
+textarea,
+select {
+    font: inherit;
+}
+
+/* Make buttons consistent site-wide */
+button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Utilities */
+.active {
+    text-decoration: underline;
+}
+
+.page-wrapper {
+  max-width: 900px;
+  margin-inline: auto; 
+  padding-inline: 50px;    
+}
+
+/* =========================================
+   Header
+========================================= */
+header {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.logo {
+    justify-self: start;
+    font-size: 2.5em;
+    font-weight: 900;
+}
+
+.brand {
+    justify-self: center;
+    text-align: center;
+}
+
+.brand-name {
+    font-weight: 400;
+    font-size: 1.75em;
+    text-transform: uppercase;
+    letter-spacing: 0.4rem;
+}
+
+nav {
+    justify-self: end;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+
+    border-bottom: 1px solid var(--color-border-subtle);
+    height: 450px;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+.hero-left {
+    justify-self: center;
+    max-width: 90%;
+}
+
+.hero-left h2 {
+    font-size: var(--font-size-xl);
+    font-weight: 400;
+    letter-spacing: 0.1em;
+}
+
+.hero-left h3 {
+    font-size: var(--font-size-m);
+    font-weight: 400;
+    letter-spacing: 0.1em;
+}
+
+.hero-left p {
+    margin-block: 0.8rem;
+    font-size: var(--font-size-s);
+    color: var(--color-text-secondary);
+}
+
+.cta-buttons {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.cta-btn {
+    padding: var(--space-1) var(--space-35);
+    font-size: var(--font-size-s);
+    border-radius: var(--border-radius);
+}
+
+.cta-btn.menu-btn {
+    background-color: var(--color-accent-ember);
+    color: var(--color-text-inverse);
+}
+
+.cta-btn.menu-btn:hover {
+    background-color: var(--color-accent-ember-soft);
+}
+
+.cta-btn.story-btn {
+    padding-inline: var(--space-1);
+}
+
+/* Right side image */
+.hero-right {
+    overflow: hidden;
+    height: 100%;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    -webkit-mask-image: linear-gradient(to left,
+            rgba(0, 0, 0, 1) 65%,
+            rgba(0, 0, 0, 0) 100%);
+
+    mask-image: linear-gradient(to left,
+            rgba(0, 0, 0, 1) 65%,
+            rgba(0, 0, 0, 0) 100%);
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.selling-points {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-items: center;
+    font-size: var(--font-size-m);
+    font-family: var(--font-display);
+    border-bottom: 1px solid var(--color-border-subtle);
+    padding-block: var(--space-4);
+    margin-block-end: var(--space-3);
+}
+
+.selling-points .box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.box-icon svg {
+    width: 75px;
+    height: 75px;
+    stroke: var(--color-accent-ember);
+    fill: none;
+    opacity: 0.85;
+}
+
+.box-label {
+    font-family: var(--font-display);
+}
+
+
+
+/* =========================================
+   MENU STYLING
+========================================= */
+
+.menu-preview {
+
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border-subtle);
+    margin-bottom: var(--space-1);
+}
+
+
+.menu-list {
+    display: grid;
+    gap: var(--space-2);
+    padding-bottom: var(--space-3);
+    max-width: 350px;
+
+}
+
+.menu-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+}
+
+.menu-price {
+    text-align: right;
+}
+
+.menu-link {
+    display: inline-block;
+    margin-top: var(--space-1);
+}
+
+/* Contact */
+
+.contact {
+    padding-bottom: var(--space-4);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+}
+
+/* MENU PAGE */
+
+.menu-header {
+    padding-top: var(--space-1);
+    margin-bottom: var(--space-4);
+}
+
+footer {
+    padding-bottom: var(--space-2);
+ }
+
+footer .links {
+    display: flex;
+    gap:var(--space-2);
+}
+
+/* About Page */
+
+.about-heading {
+     margin-top: var(--space-1);
+}
+
+.about-subheading {
+    font-weight: 400;
+}
+
+.about-para {
+    margin-bottom: var(--space-2);
+}
